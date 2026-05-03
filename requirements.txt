@@ -1,8 +1,8 @@
-  torch
-   torchvision
-   transformers
-   streamlit
-   pillow
-   numpy
-   tqdm
-   matplotlib
+torch 
+torchvision 
+transformers 
+streamlit 
+pillow 
+numpy 
+tqdm 
+matplotlib
