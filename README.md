@@ -2,6 +2,9 @@
 
 Upload a Pokemon image and get the top 3 guesses. Built with CLIP. No training needed.
 
+![Demo](<img width="772" height="733" alt="image" src="https://github.com/user-attachments/assets/1263cad0-3217-44b8-84d1-fb685cc43dd7" />
+)
+
 ## This is how it works
 
 Instead of training a classifier from the beginning, this project uses OpenAI's CLIP to compute a 512-dimensional embedding for each reference Pokemon image. New images are classified by finding the nearest embeddings by cosine similarity.
