@@ -2,8 +2,7 @@
 
 Upload a Pokemon image and get the top 3 guesses. Built with CLIP. No training needed.
 
-![Demo](<img width="773" height="734" alt="Skjermbilde 2026-05-04 012103" src="https://github.com/user-attachments/assets/810bd31c-4662-4040-a35d-b168c770903c" />
-)
+![Demo](Demo.png)
 
 ## This is how it works
 
