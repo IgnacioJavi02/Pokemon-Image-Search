@@ -10,7 +10,11 @@ REFERENCE_DIR = Path("pokemon_jpg")
 MODEL_NAME = "openai/clip-vit-base-patch32"
 TOP_K = 3
 
-st.set_page_config(page_title="Pokemon Identifier", page_icon="🔍", layout="centered")
+st.set_page_config(
+    page_title="Pokemon Identifier",
+    page_icon="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Pokebola-pokeball-png-0.png/960px-Pokebola-pokeball-png-0.png",
+    layout="centered",
+)
 
 @st.cache_resource
 def load_everything():
@@ -68,11 +72,21 @@ if uploaded is not None:
                 ref_path = name_to_image_path.get(name)
                 if ref_path and ref_path.exists():
                     st.image(str(ref_path), width=100)
+                else:
+                    st.markdown("🔴")
             with cols[1]:
                 st.markdown(f"**{rank}. {name.replace('-', ' ').title()}**")
                 st.progress(min(max(score, 0.0), 1.0))
                 st.caption(f"Similarity: {score:.3f}")
-        if results[0][1] < 0.7:
-            st.info("Top score below 0.70 — model isn't very confident. This might not be a Pokemon, or it's in an unusual style.")
+
+        top_name, top_score = results[0]
+        display_name = top_name.replace('-', ' ').title()
+
+        if top_score < 0.7:
+            st.info("Top score below 0.70. Model is unsure. This might not be a Pokemon, or it might be an unusual one.")
+        elif top_score >= 0.90:
+            st.success(f"That has to be **{display_name}**, I'm sure it is!")
+        elif top_score >= 0.80:
+            st.success(f"This looks a lot like **{display_name}**. They might be cousins, who knows?")
 else:
     st.info("Upload an image above to get started.")
